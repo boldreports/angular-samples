@@ -34,8 +34,17 @@
               "src/scripts/"
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              "src/assets/css/brs-shell.css"
             ],
+            "optimization": {
+              "scripts": true,
+              "styles": {
+                "minify": true,
+                "inlineCritical": false
+              },
+              "fonts": true
+            },
             "scripts": [],
             "allowedCommonJsDependencies": [
               "bootstrap",

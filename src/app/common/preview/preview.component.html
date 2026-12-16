@@ -1,28 +1,27 @@
 <!--Header portion-->
-<div class="ej-sb-header br-navbar">
-  <div class="ej-sb-left-side br-nav-left">
-    <div class="ej-sb-logo-title-group">
-      <a href="https://www.boldreports.com/" target="_blank" class="ej-sb-logo-link">
-        <div class="ej-sb-logo"></div>
+<header class="brs-header">
+  <div class="brs-header-inner">
+    <div class="brs-header-left">
+      <a class="brs-logo" href="https://www.boldreports.com/" target="_blank" rel="noopener" aria-label="Bold Reports home">
+        <img src="assets/brand/bold-reports-logo-color.svg" alt="Bold Reports by Syncfusion">
       </a>
+      <nav class="brs-nav" aria-label="Framework selector">
+        <h1 class="brs-nav-label">Frameworks</h1>
+        <div class="brs-nav-list">
+          <a class="brs-nav-link" [href]="aspNetUrl">ASP.NET Core</a>
+          <a class="brs-nav-link" [href]="blazorUrl">Blazor</a>
+          <a class="brs-nav-link is-active" aria-current="page">Angular</a>
+          <a class="brs-nav-link" [href]="reactUrl">React</a>
+          <a class="brs-nav-link" [href]="javascriptUrl">JavaScript</a>
+        </div>
+      </nav>
     </div>
-    <span class="ej-sb-divider"></span>
-    <div class="ej-sb-framework-group">
-      <h1 class="ej-sb-framework-label">Frameworks</h1>
-      <div class="ej-sb-framework-switcher">
-        <a class="br-header-nav-link" [href]="aspNetUrl">ASP.NET Core</a>
-        <a class="br-header-nav-link" [href]="blazorUrl">Blazor</a>
-        <a class="br-header-nav-link active" [href]="angularUrl">Angular</a>
-        <a class="br-header-nav-link" [href]="reactUrl">React</a>
-        <a class="br-header-nav-link" [href]="javascriptUrl">JavaScript</a>
-      </div>
+    <div class="brs-actions">
+      <a class="brs-btn brs-btn-outline" href="https://www.boldreports.com/pricing/" target="_blank" rel="noopener">Pricing</a>
+      <a class="brs-btn brs-btn-primary" href="https://www.boldreports.com/register/reports?evaluation=v2" target="_blank" rel="noopener">Try it Free</a>
     </div>
   </div>
-  <div class="ej-sb-right-side br-nav-right">
-    <a class="ej-sb-button br-btn br-btn-xs br-btn-secondary product-detail" href="{{productDetailURL}}" target="_blank">Product Details</a>
-    <a class="ej-sb-button br-btn br-btn-xs br-btn-primary try-it-free" href="https://www.boldreports.com/register/reports?evaluation=v2">Try it Free</a>
-  </div>
-</div>
+</header>
 <div class="ej-preview-content">
   <router-outlet></router-outlet>
 </div>

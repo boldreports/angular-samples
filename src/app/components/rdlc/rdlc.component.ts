@@ -168,6 +168,7 @@ export class RDLCComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.designerInst.widget.setModel({
+      aiAssistSettings: { enable: true },
       reportType: 'RDLC',
       previewReport: this.previewReport.bind(this),
       previewOptions: {
