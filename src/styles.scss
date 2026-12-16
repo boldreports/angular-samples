@@ -16,11 +16,21 @@
 @import './../node_modules/codemirror/lib/codemirror.css';
 @import './../node_modules/codemirror/addon/hint/show-hint.css';
 
+// Bold Reports website theme (tokens, fonts, global chrome overrides)
+@import './assets/css/website-theme.css';
+
 body {
   color: var(--neutral-600);
   margin: 0;
   background-color: var(--neutral-50);
   font-family: var(--font-family);
+}
+
+/* Keep the page itself from scrolling or bouncing on the report designer, as in the other frameworks,
+   so a trackpad swipe over the designer can't move the header or leave blank space around it. */
+html:has(bold-reportdesigner) {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 :focus {

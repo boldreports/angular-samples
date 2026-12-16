@@ -1,9 +1,8 @@
 <div class="ej-sidebar-content">
-  <div class="ej-sb-home-card" (click)="onHomeClick()">
-    <div class="ej-sb-home-icon" aria-hidden="true"></div>
-    <div class="ej-sb-home-label">Home</div>
-    <div class="ej-sb-home-arrow" aria-hidden="true"></div>
-  </div>
+  <button type="button" class="brs-home" aria-label="Home" (click)="onHomeClick()">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 1 7.1l.9 1.1 1.1-.9V14.5h4V10.5h2v4h4V7.3l1.1.9.9-1.1L8 1.2Z"/></svg>
+    <span>Home</span>
+  </button>
   <div class="ej-sb-toc" #toc>
     <div *ngFor="let sample of samples; let i = index" #toc class="ej-sb-toc-card" tabindex="-1"
       [ngClass]="(sample.routerPath === selectedPath()) ? tocSelection(toc) : ''" (mousedown)="onSampleClick(sample)">

@@ -1,43 +1,42 @@
 <div class="ej-main-body-content">
-  <div class="ej-header-wrapper">
-    <div class="ej-header-title-container">
-      <h1 class="ej-title" #title></h1>
-    </div>
-    <p class="ej-meta-description" #metaDescription></p>
+  <div class="brs-sample-head">
+    <h1 class="brs-sample-title" #title></h1>
+    <p class="brs-sample-desc" #metaDescription></p>
   </div>
-  <div>
+  <div class="brs-sample-tabbar">
+    <div class="brs-tabs" role="tablist">
+      <button type="button" class="brs-tab" role="tab" [class.is-active]="activeTab === 'demo'"
+        [attr.aria-selected]="activeTab === 'demo'" (click)="showTab('demo')">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4.5M11.5 11V6"/></svg>
+        <span>Demo</span>
+      </button>
+      <button type="button" class="brs-tab" role="tab" [class.is-active]="activeTab === 'source'"
+        [attr.aria-selected]="activeTab === 'source'" [hidden]="sourceTabHidden" (click)="showTab('source')">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>
+        <span>Source Code</span>
+      </button>
+    </div>
+    <div class="brs-sample-nav">
+      <div class="brs-sample-nav-group">
+        <button type="button" class="brs-icon-btn" aria-label="Previous sample" (click)="onTabPrev()">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
+        </button>
+        <button type="button" class="brs-icon-btn" aria-label="Next sample" (click)="onTabNext()">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+        </button>
+      </div>
+      <a class="brs-icon-btn brs-icon-btn-solo" [href]="previewUrl" target="_blank" rel="noopener" aria-label="Open sample in new tab">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3h3.5v3.5M13 3 7.5 8.5M12.5 9v3.5a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1H7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="brs-sample-panel">
     <div id="parentTabContainer">
-      <ul class="nav ej-nav-header" id="parentTab" role="tablist">
-        <li class="ej-nav-item" #demoTab>
-          <a href="#demo" data-bs-toggle="tab" role="tab" aria-selected="true">
-            <Span class="ej-sb-icons ej-demo-icon"></Span><Span>Demo</Span>
-          </a>
-        </li>
-        <li class="ej-nav-item" #sourceTab>
-          <a href="#source" data-bs-toggle="tab" role="tab" aria-selected="false">
-            <Span class="ej-sb-icons ej-source-icon"></Span><Span>Source Code</Span>
-          </a>
-        </li>
-        <li class="ej-nav ej-nav-item ej-nav-actions" role="presentation">
-          <div class="ej-nav-prev-next">
-            <button type="button" class="ej-nav-btn ej-nav-prev" title="Previous Sample" aria-label="Previous Sample" (click)="onTabPrev()">
-              <img class="ej-nav-icon" src="assets/nav-icons/prev.svg" alt="" width="18" height="18" />
-            </button>
-            <span class="ej-nav-divider" aria-hidden="true"></span>
-            <button type="button" class="ej-nav-btn ej-nav-next" title="Next Sample" aria-label="Next Sample" (click)="onTabNext()">
-              <img class="ej-nav-icon" src="assets/nav-icons/next.svg" alt="" width="18" height="18" />
-            </button>
-          </div>
-          <button type="button" class="ej-nav-btn ej-nav-new" title="Open in New Window" aria-label="Open in New Window" (click)="onTabBtnClick()">
-            <img class="ej-nav-icon" src="assets/nav-icons/open-new.svg" alt="" width="20" height="20" />
-          </button>
-        </li>
-      </ul>
       <div class="tab-content ej-tab-content" #tabContent id="parentTabContent">
-        <div class="tab-pane ej-tab-pane" id="demo" role="tabpanel">
+        <div class="tab-pane ej-tab-pane" id="demo" role="tabpanel" [class.active]="activeTab === 'demo'">
           <router-outlet></router-outlet>
         </div>
-        <div class="tab-pane" id="source" role="tabpanel">
+        <div class="tab-pane" id="source" role="tabpanel" [class.active]="activeTab === 'source'">
           <div id="childTabContainer">
             <div class="tab-content ej-tab-content" id="childTabContent">
               <div *ngFor="let data of sourceData; let first = first;" class="tab-pane ej-tab-pane"
@@ -51,42 +50,37 @@
             </ul>
           </div>
         </div>
-        <!-- <div class="tab-pane ej-tab-pane" id="ej-description" role="tabpanel" #description> 
-        </div>
-        -->
       </div>
     </div>
   </div>
-  <!--Description section-->
-  <div>
+  <div class="brs-sample-rest">
+    <!--Description section-->
     <div class="tab-pane ej-tab-pane" id="ej-description" role="tabpanel" #description>
     </div>
-  </div>
 
   <!--Banner section-->
-  <div id="footer-banner" class="new-banner-container">
+  <div id="footer-banner">
     <div class="banner-content">
       <h2 class="banner-title" #text></h2>
-      <div class="banner-features">
-        <div class="feature-item">
-          <span class="feature-icon">✓</span>
-          <span class="feature-text" #features[0]></span>
-        </div>
-        <div class="feature-item">
-          <span class="feature-icon">✓</span>
-          <span class="feature-text" #features[1]></span>
-        </div>
-        <div class="feature-item">
-          <span class="feature-icon">✓</span>
-          <span class="feature-text" #features[2]></span>
-        </div>
-      </div>
-      <div class="banner-action">
-        <a class="free-trial-btn" target="_blank" [href]="data.banner.freeTrialUrl">
-          Start Your Free Trial
-        </a>
-      </div>
+      <ul class="banner-features">
+        <li class="banner-feature">
+          <span class="banner-check" aria-hidden="true">&#10003;</span>
+          <span #features[0]></span>
+        </li>
+        <li class="banner-feature">
+          <span class="banner-check" aria-hidden="true">&#10003;</span>
+          <span #features[1]></span>
+        </li>
+        <li class="banner-feature">
+          <span class="banner-check" aria-hidden="true">&#10003;</span>
+          <span #features[2]></span>
+        </li>
+      </ul>
+      <a class="banner-cta" target="_blank" rel="noreferrer" [href]="data.banner.freeTrialUrl">
+        Start Your Free Trial
+      </a>
     </div>
+  </div>
   </div>
 
   <!--Footer section-->

@@ -27,11 +27,10 @@ export class PreviewComponent implements OnInit {
   constructor(private routerService: RouterService, private router: Router, private titleService: Title, private meta: Meta) {
   }
 
-  get aspNetUrl(): string { return NavigationHelper.getHref(''); }
-  get blazorUrl(): string { return NavigationHelper.getHref('blazor'); }
-  get angularUrl(): string { return NavigationHelper.getHref('angular'); }
-  get reactUrl(): string { return NavigationHelper.getHref('react'); }
-  get javascriptUrl(): string { return NavigationHelper.getHref('javascript'); }
+  get aspNetUrl(): string { return NavigationHelper.getFrameworkHref(''); }
+  get blazorUrl(): string { return NavigationHelper.getFrameworkHref('blazor'); }
+  get reactUrl(): string { return NavigationHelper.getFrameworkHref('react'); }
+  get javascriptUrl(): string { return NavigationHelper.getFrameworkHref('javascript'); }
 
   ngOnInit(): void {
     this.homePageUrl = '/angular/#/';
@@ -111,7 +110,7 @@ export class PreviewComponent implements OnInit {
     style.textContent = `ej-sample{
       display:block;
       overflow: hidden;
-      height: ${window.innerHeight - 48}px
+      height: ${window.innerHeight - 64}px
     }`;
   }
 }
