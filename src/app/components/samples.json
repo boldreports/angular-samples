@@ -24,10 +24,10 @@
   },
   "platform": "Angular",
   "banner": {
-    "text": "Turn your data into production-ready reports instantly",
+    "text": "Start Building Pixel-Perfect Reporting Today",
     "features" : [
       "Native RDL & RDLC Compatibility",
-      "Intuitive drag-and-drop widgets",
+      "Intuitive Drag-and-Drop Widgets",
       "Modern Web-Based Reporting"
     ],
     "freeTrialUrl": "https://www.boldreports.com/register/reports?evaluation=v2"

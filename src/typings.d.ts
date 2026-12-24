@@ -1,5 +1,6 @@
 declare module 'prismjs';
 declare module 'codemirror';
+
 declare module '*/extensions/report-item-extensions/barcode.reportitem' {
   export const EJBarcode: any;
 }

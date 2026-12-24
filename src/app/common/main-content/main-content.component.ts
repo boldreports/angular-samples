@@ -37,11 +37,11 @@ export class MainContentComponent implements AfterViewInit {
   @Input() enableOverlay!: boolean;
   @Output() enableOverlayChange = new EventEmitter<boolean>();
   sourceData: SourceDataCollection[] = [];
+  activeTab: 'demo' | 'source' = 'demo';
+  sourceTabHidden = window.matchMedia('(max-width:850px)').matches;
   @ViewChild('title', { static: true }) title!: ElementRef<HTMLElement>;
   @ViewChild('metaDescription', { static: true }) metaDescription!: ElementRef<HTMLElement>;
   @ViewChild('tabContent', { static: true }) tabContent!: ElementRef<HTMLElement>;
-  @ViewChild('demoTab', { static: true }) demoTab!: ElementRef<HTMLElement>;
-  @ViewChild('sourceTab', { static: true }) sourceTab!: ElementRef<HTMLElement>;
   @ViewChild('descTab', { static: true }) descTab!: ElementRef<HTMLElement>;
   @ViewChild('description', { static: true }) description!: ElementRef<HTMLElement>;
   @ViewChild('text', { static: true }) text!: ElementRef<HTMLElement>;
@@ -52,14 +52,12 @@ export class MainContentComponent implements AfterViewInit {
   constructor(private routerService: RouterService, private http: HttpClient, private router: Router, private location: Location, private renderer: Renderer2, private cdRef: ChangeDetectorRef) { }
 
   public loadSourceCode(sampleData: sampleInfo['samples'][0]): void {
-    (jQuery('#parentTab li:first-child a') as any).tab('show');
+    this.showTab('demo');
     this.getFiles(sampleData);
   }
 
   ngAfterViewInit(): void {
     this.updateTab();
-    const tab = this.demoTab.nativeElement.firstElementChild;
-    tab && (jQuery as any)(tab).on('shown.bs.tab', this.resizeReportViewer);
     this.copyrightYear.nativeElement.innerText = `Copyright © 2001 - ${data.copyrightYear} Syncfusion Inc.`;
     document.dispatchEvent(new Event('DOMContentLoaded'));
   }
@@ -132,9 +130,20 @@ export class MainContentComponent implements AfterViewInit {
   }
 
 
-  onTabBtnClick(): void {
+  // URL of the current sample's preview page (opened in a new tab).
+  get previewUrl(): string {
     const modifiedUrl = this.router.url.indexOf('?') !== -1 ? this.router.url.substring(0, this.router.url.indexOf('?')) : this.router.url;
-    window.open(this.location.prepareExternalUrl(modifiedUrl) + 'preview/', '_blank', 'noreferrer');
+    return this.location.prepareExternalUrl(modifiedUrl) + 'preview/';
+  }
+
+  showTab(tab: 'demo' | 'source'): void {
+    if (this.activeTab === tab) {
+      return;
+    }
+    this.activeTab = tab;
+    if (tab === 'demo') {
+      setTimeout(this.resizeReportViewer);
+    }
   }
 
   onTabNext(): void {
@@ -148,14 +157,10 @@ export class MainContentComponent implements AfterViewInit {
 
   updateTab(): void {
     if (window.matchMedia('(max-width:850px)').matches) {
-      (jQuery('#parentTab li:first-child a') as any).tab('show');
-      this.sourceTab.nativeElement.classList.add('e-hidden');
-      //this.descTab.nativeElement.classList.add('e-hidden');
+      this.showTab('demo');
+      this.sourceTabHidden = true;
     } else {
-      if (this.sourceTab.nativeElement.classList.contains('e-hidden')) {
-        this.sourceTab.nativeElement.classList.remove('e-hidden');
-        // this.descTab.nativeElement.classList.remove('e-hidden');
-      }
+      this.sourceTabHidden = false;
     }
   }
   onTabPrev(): void {

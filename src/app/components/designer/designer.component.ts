@@ -151,6 +151,7 @@ export class DesignerComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.designerInst.widget.setModel({
+      aiAssistSettings: { enable: true },
       previewOptions: {
         exportItemClick: Globals.EXPORT_ITEM_CLICK,
         toolbarSettings: {
